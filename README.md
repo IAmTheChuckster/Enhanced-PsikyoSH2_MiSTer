@@ -1,4 +1,5 @@
-# PsikyoSH2 core for MiSTer
+# Enhanced PsikyoSH2 core for MiSTer
+Added fourth button support for Dragon Blaze
 
 ## Hardware Requirements
 - single 64MB SDRAM Module (for PS3/PS5 board)
