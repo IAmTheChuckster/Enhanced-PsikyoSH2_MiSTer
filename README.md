@@ -6,6 +6,7 @@ Added fourth button support for Dragon Blaze
 - single 128MB SDRAM Module (for PS4 board)
 
 ## Installation
-1. Copy the latest .rbf file from `releases/` to `/_Arcade/cores/PsikyoSH2.rbf`
-2. Copy all the '.mra' files from `mra/` to the `/_Arcade/_PsikyoSH2` folder.
-3. Place the appropriate ROM .zip files in the `/games/mame` folder (the .zip names may be found inside the mra files).
+1. Copy `releases/PsikyoSH2_Enhanced_20261210.rbf` to `/_Arcade/cores/`, keeping its filename.
+2. Copy `releases/Dragon Blaze Enhanced.mra` to `/_Arcade/`.
+3. Place `dragnblzenh.zip` in `/games/mame/`. Create it from your own `dragnblz.zip` with the [Dragon Blaze patcher](https://github.com/IAmTheChuckster/Dragon_Blaze).
+4. Start the game and assign the buttons in the OSD under "Define joystick buttons", including Button 4.
