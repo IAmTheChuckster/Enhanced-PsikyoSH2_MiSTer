@@ -1,19 +1,19 @@
 <misterromdescription>
-	<rbf>PsikyoSH2</rbf>
-	<setname>dragnblz</setname>
+	<rbf>PsikyoSH2_Enhanced</rbf>
+	<setname>dragnblzenh</setname>
 	<mameversion>0165</mameversion>
-	<description>Dragon Blaze</description>
+	<description>Dragon Blaze Enhanced</description>
 	<rotation>Vertical (CCW)</rotation>
 	<year>2000</year>
 	<manufacturer>Psikyo</manufacturer>
-	<buttons names="Button 1,Button 2,Button 3,Start,Coin,Test,Service" />
+	<buttons names="Button 1,Button 2,Button 3,Button 4,Start,Coin,Test,Service" />
 
 	<switches default="01">
 		<dip bits="0,1,2,3" name="Region" ids="Japan,International Ver B,International Ver A"/>
 		<dip bits="6" name="Debug" ids="On,Off"/>
 	</switches>
 
-	<rom index="0" md5="" zip="dragnblz.zip" address="0x30000000">
+	<rom index="0" md5="" zip="dragnblzenh.zip" address="0x30000000">
 		<part repeat="0x400000">00</part>
 		<interleave output="64">
 			<part crc="c2eb565c" name="1l.u4" map="125600" />
@@ -63,8 +63,8 @@
 
 		<part repeat="0x800000">00</part>
 		<interleave output="64">
-			<part crc="fc5eade8" name="2prog_h.u21" map="216500" />
-			<part crc="95d6fd02" name="1prog_l.u22" map="2165" />
+			<part crc="8d26568c" name="enhanced.u21" map="216500" />
+			<part crc="13a68047" name="enhanced.u22" map="2165" />
 		</interleave>
 		<part repeat="0x300000">00</part>
 		<interleave output="64">
@@ -72,7 +72,7 @@
 		</interleave>
 	</rom>
 	<rom index="2" md5="" >
-		<part>25</part>
+		<part>A5</part>
 	</rom>
 
 	<rom index="3" md5="none">

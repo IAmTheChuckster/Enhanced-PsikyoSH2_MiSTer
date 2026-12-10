@@ -230,6 +230,7 @@ module emu
 	//[1:0] - ver: 0-PS3,1-PS5,2-PS4
 	//[5:4] - input mode: 1,2,3,4 push switches
 	//[6] - input mode: mahjong panel
+	//[7] - 4th button on input port 2, for patched games (3 push switch mode, PS3/PS5)
 	reg  [7:0] BOARD_CONF = 8'h00;
 	always @(posedge clk_sys) begin
 		if (conf_download && ioctl_wr && ioctl_addr[8:0] == 9'h000) begin

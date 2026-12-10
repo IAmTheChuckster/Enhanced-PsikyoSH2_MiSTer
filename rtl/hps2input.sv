@@ -114,6 +114,12 @@ module HPS2INPUT
 	end
 	endfunction
 
+	// BOARD_CONF[7]: a 3 push switch game patched to read a 4th button. The
+	// joystick layout becomes B1-B4/Start/Coin/Test/Service, and button 4 is
+	// reported on the otherwise unused input port 2 (bit 0 = P1, bit 1 = P2).
+	wire extra_button = BOARD_CONF[7] && BOARD_CONF[6:4] == INPUT_3_PUSH_SWITCH;
+	wire [2:0] merge_mode = extra_button ? INPUT_4_PUSH_SWITCH : BOARD_CONF[6:4];
+
 	mame_keyboard_switches #(
 		.PLAYERS(PCB_PLAYERS),
 		.PUSH_SWITCHES(PCB_PUSH_SWITCHES),
@@ -139,10 +145,10 @@ module HPS2INPUT
 		{joy0,joy1,joy2,joy3} = {joystick_0,joystick_1,joystick_2,joystick_3};
 		{p0,p1,p2,p3,p4,p5,p6,p7} = '1;
 		if (BOARD_CONF[6:4] != INPUT_MAHJONG) begin
-			joy0 = merge_arcade_input(joystick_0, key_p1_sw, key_p1_system, BOARD_CONF[6:4]);
-			joy1 = merge_arcade_input(joystick_1, key_p2_sw, key_p2_system, BOARD_CONF[6:4]);
-			joy2 = merge_arcade_input(joystick_2, key_p3_sw, key_p3_system, BOARD_CONF[6:4]);
-			joy3 = merge_arcade_input(joystick_3, key_p4_sw, key_p4_system, BOARD_CONF[6:4]);
+			joy0 = merge_arcade_input(joystick_0, key_p1_sw, key_p1_system, merge_mode);
+			joy1 = merge_arcade_input(joystick_1, key_p2_sw, key_p2_system, merge_mode);
+			joy2 = merge_arcade_input(joystick_2, key_p3_sw, key_p3_system, merge_mode);
+			joy3 = merge_arcade_input(joystick_3, key_p4_sw, key_p4_system, merge_mode);
 		end
 
 		if (BOARD_CONF[1:0] <= 2'h1) begin	//PS3/PS5
@@ -157,6 +163,12 @@ module HPS2INPUT
 				p1 = ~{joy1[3],joy1[2],joy1[0],joy1[1],joy1[4],joy1[5],1'b0,joy1[6]};
 				p2 = 8'hFF;
 				p3 = ~{1'b0,~dip_sw[6],joy0[8],joy0[9],2'b11,joy1[7],joy0[7]};
+			end
+			else if (extra_button) begin
+				p0 = ~{joy0[3],joy0[2],joy0[0],joy0[1],joy0[4],joy0[5],joy0[6],joy0[8]};
+				p1 = ~{joy1[3],joy1[2],joy1[0],joy1[1],joy1[4],joy1[5],joy1[6],joy1[8]};
+				p2 = ~{6'b000000,joy1[7],joy0[7]};
+				p3 = ~{1'b0,~dip_sw[6],joy0[10],joy0[11],2'b11,joy1[9],joy0[9]};
 			end
 			else if (BOARD_CONF[6:4] == INPUT_3_PUSH_SWITCH) begin
 				p0 = ~{joy0[3],joy0[2],joy0[0],joy0[1],joy0[4],joy0[5],joy0[6],joy0[7]};
