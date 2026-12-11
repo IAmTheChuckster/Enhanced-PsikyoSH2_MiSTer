@@ -69,7 +69,7 @@ module emu
 		"P1,Audio & Video;",
 		"P1O[2:1],Aspect ratio,Original,Full Screen,[ARC1],[ARC2];",
 		"P1O[13:11],Scandoubler Fx,None,HQ2x,CRT 25%,CRT 50%,CRT 75%;",
-		"P1O[8:6],Scale,Normal,V-Integer,Narrower HV-Integer,Wider HV-Integer,HV-Integer;",
+		"P1O[8:6],Scale,Normal,V-Integer,Narrower HV-Integer,Wider HV-Integer,HV-Integer,Force 4:3;",
 		"P1-;",
 		"D1P1O[4:3],Rotate,No,CCW,CW;",
 		"D1P1O[5],Flip 180,Off,On;",
@@ -924,11 +924,22 @@ module emu
 	end
 	wire ce_pix = (DCE1) | (DCE2 & two_screen);
 	
-	wire [11:0] orig_arx = (V240 ? (12'd4<<two_screen) : (12'd10<<two_screen));
-	wire [11:0] orig_ary = (V240 ? 12'd3               : 12'd7);
-	wire [11:0] arx = (!ar) ? (rotate_en ? orig_ary : orig_arx) : (ar - 1'd1);
-	wire [11:0] ary = (!ar) ? (rotate_en ? orig_arx : orig_ary) : 12'd0;
-	
+	// Normal scale without rotation shows 224-line modes at 4:3 too, instead of 10:7.
+	wire        use_43   = V240 | (scale == 3'd0 & ~rotate_en);
+	wire [11:0] orig_arx = (use_43 ? (12'd4<<two_screen) : (12'd10<<two_screen));
+	wire [11:0] orig_ary = (use_43 ? 12'd3               : 12'd7);
+
+	// Force 4:3 overrides the aspect ratio setting with that of the arcade monitor
+	// (3:4 when rotated), without integer scaling.
+	wire        force43 = (scale == 3'd5);
+	wire [11:0] f43_arx = 12'd4<<two_screen;
+	wire [11:0] f43_ary = 12'd3;
+
+	wire [11:0] arx = force43 ? (rotate_en ? f43_ary : f43_arx) :
+	                  (!ar)   ? (rotate_en ? orig_ary : orig_arx) : (ar - 1'd1);
+	wire [11:0] ary = force43 ? (rotate_en ? f43_arx : f43_ary) :
+	                  (!ar)   ? (rotate_en ? orig_arx : orig_ary) : 12'd0;
+
 	wire vga_de;
 	video_freak video_freak
 	(
@@ -945,7 +956,7 @@ module emu
 		.ARY(ary),
 		.CROP_SIZE(12'd0),
 		.CROP_OFF(5'd0),
-		.SCALE(scale) 
+		.SCALE(force43 ? 3'd0 : scale)
 	);
 	
 	wire [31: 3] fb_addr;
